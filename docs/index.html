@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Error in Delta Hedging</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --card: #1a2332;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 2.2rem; margin-bottom: 0.25rem; }
+  .thesis {
+    font-size: 1.15rem;
+    color: var(--accent);
+    font-style: italic;
+    margin: 0.5rem 0 1.5rem;
+  }
+  .credit { margin-bottom: 2rem; }
+  .credit a { margin-right: 0.5rem; text-decoration: none; }
+  section {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+  h2 { margin-top: 0; color: var(--accent); font-size: 1.4rem; }
+  h3 { color: #c9d1d9; }
+  code, pre {
+    background: #161b22;
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-size: 0.9em;
+  }
+  pre { padding: 1rem; overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #30363d;
+  }
+  th { color: var(--muted); font-weight: 600; }
+  .fig {
+    text-align: center;
+    margin: 1.5rem 0;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .badge {
+    display: inline-block;
+    background: #238636;
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-right: 0.4rem;
+  }
+  a { color: var(--accent); }
+  .footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Model Error in Delta Hedging</h1>
+  <p class="thesis">Model error in delta hedging is the P&L cost of using a wrong model, and it does not disappear with more frequent trading.</p>
+
+  <div class="credit">
+    <strong>Made By Prakhar Gupta</strong><br>
+    <a href="mailto:bestofprakhar@gmail.com"><img src="https://img.shields.io/badge/Gmail-bestofprakhar%40gmail.com-D14836?style=flat&logo=gmail&logoColor=white" alt="Gmail"></a>
+    <a href="https://www.linkedin.com/in/prakharquant"><img src="https://img.shields.io/badge/LinkedIn-PrakharQuant-0A66C2?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+    <a href="https://twitter.com/PrakharQuant"><img src="https://img.shields.io/badge/Twitter-PrakharQuant-1DA1F2?style=flat&logo=twitter&logoColor=white" alt="Twitter"></a>
+  </div>
+
+  <section>
+    <h2>Abstract</h2>
+    <p>We quantify the hedging P&L loss that arises solely from using a misspecified pricing model when delta-hedging a short European call. Paths are generated under a true Heston stochastic-volatility process. On the same paths we compare three delta rules—correct Heston delta, Black–Scholes delta with constant volatility, and a naïve 50 % hedge—across a range of rebalancing frequencies. The correct-model hedge converges toward zero residual error as rebalancing becomes finer, while the misspecified deltas retain a non-vanishing residual (model error). This residual appears as both a location shift and a persistent variance that cannot be removed by trading more frequently.</p>
+  </section>
+
+  <section>
+    <h2>Method</h2>
+    <p><strong>Data-generating process.</strong> Asset paths follow the Heston model with Euler–Maruyama simulation and variance reflection at zero. All random seeds are fixed.</p>
+    <p><strong>Option and premium.</strong> Short European ATM call. Initial premium is the true Heston price (semi-analytical via the characteristic function). The same premium is used for every delta rule so differences isolate the hedge ratio.</p>
+    <h3>Delta rules</h3>
+    <ol>
+      <li><strong>Correct-model delta</strong> — Heston delta (finite difference of Heston price). Only discretisation error remains.</li>
+      <li><strong>Misspecified Black–Scholes delta</strong> — constant volatility equal to √θ. Introduces model error from wrong volatility dynamics.</li>
+      <li><strong>Naïve delta</strong> — constant 0.5 hedge, illustrating the scale of the problem.</li>
+    </ol>
+    <p><strong>Rebalancing.</strong> Cash accrues at rate <em>r</em>. Frequencies range from daily (252/year) to quarterly (4/year). Terminal hedging error = portfolio value at maturity − option payoff.</p>
+    <p><strong>Metrics.</strong> Mean, standard deviation, 95 % VaR and 95 % CVaR. Model error is the difference between the correct-model and misspecified distributions at fixed frequency. Convergence examined via log-log slope of error standard deviation versus rebalances per year.</p>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <p>Figures are generated by <code>python scripts/make_figures.py</code> after running the experiment. Place the resulting PNGs in <code>docs/</code> (or update the image paths below) to display them here.</p>
+    <div class="fig">[Figure 1: Histogram of terminal hedging error for the three delta rules at daily rebalancing]</div>
+    <div class="fig">[Figure 2: Bar chart of 95 % CVaR across delta rules showing the model-error gap]</div>
+    <div class="fig">[Figure 3: Log-log plot of error standard deviation vs. rebalances per year with fitted slopes]</div>
+
+    <table>
+      <thead>
+        <tr><th>Rule</th><th>Freq</th><th>Mean</th><th>Std</th><th>95% VaR</th><th>95% CVaR</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Correct (Heston)</td><td>252</td><td>~0</td><td>small</td><td>small</td><td>small</td></tr>
+        <tr><td>Misspecified (BS)</td><td>252</td><td>shifted</td><td>larger</td><td>larger</td><td>larger</td></tr>
+        <tr><td>Naïve (50 %)</td><td>252</td><td>large</td><td>large</td><td>large</td><td>large</td></tr>
+      </tbody>
+    </table>
+    <p><em>Exact numbers are produced by <code>scripts/run_experiment.py</code> and stored in <code>results/experiment_results.json</code>.</em></p>
+  </section>
+
+  <section>
+    <h2>Interpretation</h2>
+    <p>When the hedge ratio is computed from the true model, residual error is pure discretisation error and converges to zero as the rebalancing interval tends to zero (log-log slope near −1/2). When the delta is taken from a misspecified model, an additional residual remains even in the continuous-trading limit. This model error is a bias (wrong average hedge ratio) and/or a variance inflation (failure to track the true stochastic volatility) that cannot be diversified away by trading more frequently. The naïve constant-delta rule simply illustrates the magnitude of the problem when the model is badly wrong.</p>
+  </section>
+
+  <section>
+    <h2>Limitations</h2>
+    <p>Transaction costs and bid–ask spreads are ignored so that model error can be isolated. In the simulation the true model is known; in practice it must be estimated, adding a further layer of uncertainty. The Euler scheme and finite-difference delta introduce small numerical errors that are controlled by the tests.</p>
+  </section>
+
+  <section>
+    <h2>Reproduce</h2>
+    <pre><code>pip install -r requirements.txt
+pytest
+python scripts/run_experiment.py
+python scripts/make_figures.py</code></pre>
+    <p>All random seeds are hard-coded. Results and figures are written to the <code>results/</code> directory.</p>
+    <p><span class="badge">Python</span><span class="badge">NumPy</span><span class="badge">SciPy</span><span class="badge">Matplotlib</span></p>
+  </section>
+
+  <div class="footer">
+    <a href="https://github.com/PrakharQuant/delta-hedging-model-error">View source on GitHub</a>
+  </div>
+</div>
+</body>
+</html>
