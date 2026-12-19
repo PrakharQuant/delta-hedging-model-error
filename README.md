@@ -7,6 +7,25 @@ Made By Prakhar Gupta
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-PrakharQuant-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/prakharquant)
 [![Twitter](https://img.shields.io/badge/Twitter-PrakharQuant-1DA1F2?style=flat&logo=twitter&logoColor=white)](https://twitter.com/PrakharQuant)
 
+---
+
+## GitHub Pages site
+
+A polished research-note page lives in `docs/index.html`.
+
+**Enable it (one-time):**
+1. Go to the repository **Settings → Pages**
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**
+3. Select branch **main** and folder **/docs**
+4. Click **Save**
+
+After a minute the site will be available at:  
+**https://prakharquant.github.io/delta-hedging-model-error/**
+
+(You can also view the raw page now at [docs/index.html](docs/index.html).)
+
+---
+
 ## Abstract
 
 We quantify the hedging P&L loss that arises solely from using a misspecified pricing model when delta-hedging a short European call. Paths are generated under a true Heston stochastic-volatility process. On the same paths we compare three delta rules—correct Heston delta, Black–Scholes delta with constant volatility, and a naïve 50 % hedge—across a range of rebalancing frequencies. The correct-model hedge converges toward zero residual error as rebalancing becomes finer, while the misspecified deltas retain a non-vanishing residual (model error). This residual appears as both a location shift and a persistent variance that cannot be removed by trading more frequently.
@@ -71,4 +90,4 @@ python scripts/run_experiment.py
 python scripts/make_figures.py
 ```
 
-All random seeds are hard-coded. Results and figures are written to the `results/` directory.
+All random seeds are hard-coded. Results and figures are written to the `results/` directory. After generating figures, copy the PNGs into `docs/` (or update image paths in `docs/index.html`) so they appear on the Pages site.
