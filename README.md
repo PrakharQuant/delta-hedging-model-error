@@ -4,7 +4,7 @@
 
 Made By Prakhar Gupta  
 [![Gmail](https://img.shields.io/badge/Gmail-bestofprakhar%40gmail.com-D14836?style=flat&logo=gmail&logoColor=white)](mailto:bestofprakhar@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-PrakharQuant-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/prakharquant)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Prakhar%20Gupta-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/prakhar-gupta-5b7250372/)
 [![Twitter](https://img.shields.io/badge/Twitter-PrakharQuant-1DA1F2?style=flat&logo=twitter&logoColor=white)](https://twitter.com/PrakharQuant)
 
 ---
